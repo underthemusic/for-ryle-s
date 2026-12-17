@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12051a">
+<title>Robiya · 25.12 ❤</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Marck+Script&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="aurora a1"></div>
+<div class="aurora a2"></div>
+<div class="aurora a3"></div>
+<canvas id="bg"></canvas>
+
+<header class="topbar">
+  <div class="lang" id="lang" role="group" aria-label="Language">
+    <button data-lang="uz" title="O'zbekcha">UZ</button>
+    <button data-lang="uzc" title="Ўзбекча">ЎЗ</button>
+    <button data-lang="ru" title="Русский">RU</button>
+    <button data-lang="en" title="English">EN</button>
+    <button data-lang="fr" title="Français">FR</button>
+  </div>
+  <button class="icon-btn" id="musicBtn" aria-label="Music">🔊</button>
+</header>
+
+<main id="book">
+
+  <!-- ===================== 0. MUQOVA / KONVERT ===================== -->
+  <section class="page page-cover active in" id="p-cover">
+    <div class="content">
+      <p class="cover-date rv" style="--d:.1">25 · XII · 2008</p>
+      <div class="rv" style="--d:.3">
+        <div class="envelope" id="envelope">
+          <div class="env-back"></div>
+          <div class="letter">
+            <span class="letter-to script" data-i18n="coverTo"></span>
+            <span class="letter-heart">❤</span>
+          </div>
+          <div class="env-front"></div>
+          <div class="env-flap"></div>
+          <div class="seal">❤</div>
+        </div>
+      </div>
+      <p class="cover-sub rv" style="--d:.6" data-i18n="coverSub"></p>
+      <div class="rv" style="--d:.8"><button class="btn primary glow" id="openBtn" data-i18n="coverBtn"></button></div>
+      <p class="hint rv" style="--d:1" data-i18n="coverHint"></p>
+    </div>
+  </section>
+
+  <!-- ===================== 1. TABRIK ===================== -->
+  <section class="page" id="p-greet">
+    <div class="content">
+      <p class="eyebrow rv" style="--d:.1" data-i18n="greetPre"></p>
+      <h1 class="name script" id="nameEl"></h1>
+      <div class="age rv" style="--d:1.3">
+        <div class="age-ring"></div>
+        <span id="ageNum">18</span>
+      </div>
+      <p class="lead rv" style="--d:1.7" data-i18n="greetText"></p>
+      <div class="cd rv" style="--d:2.1" id="countdown">
+        <p class="cd-title" id="cdTitle"></p>
+        <div class="cd-boxes" id="cdBoxes">
+          <div class="cd-box"><b id="cdD">0</b><span data-u="d"></span></div>
+          <i class="cd-sep">:</i>
+          <div class="cd-box"><b id="cdH">00</b><span data-u="h"></span></div>
+          <i class="cd-sep">:</i>
+          <div class="cd-box"><b id="cdM">00</b><span data-u="m"></span></div>
+          <i class="cd-sep">:</i>
+          <div class="cd-box"><b id="cdS">00</b><span data-u="s"></span></div>
+        </div>
+        <div class="cd-bar"><i id="cdBar"></i></div>
+      </div>
+      <div class="rv" style="--d:2.5"><button class="btn primary" data-next data-i18n="next"></button></div>
+    </div>
+  </section>
+
+  <!-- ===================== 1.5 TABRIK XATI ===================== -->
+  <section class="page" id="p-letter">
+    <div class="content">
+      <h2 class="title script rv" style="--d:.1" data-i18n="letterTitle"></h2>
+      <div class="paper rv" style="--d:.4" id="paper">
+        <div class="paper-stamp">🎂</div>
+        <div class="paper-body" id="letterBody"></div>
+        <div class="paper-sign" id="letterSignBox">
+          <span id="letterSignPre"></span>
+          <b class="script" id="letterSignName"></b>
+        </div>
+      </div>
+      <p class="hint" id="letterHint"></p>
+      <div class="letter-next" id="letterNext"><button class="btn primary" data-next data-i18n="next"></button></div>
+    </div>
+  </section>
+
+  <!-- ===================== 2. RAQAMLARDA ===================== -->
+  <section class="page" id="p-numbers">
+    <div class="content wide">
+      <h2 class="title script rv" style="--d:.1" data-i18n="numbersTitle"></h2>
+      <p class="sub rv" style="--d:.3" data-i18n="numbersSub"></p>
+      <div class="bigcount rv" style="--d:.5">
+        <span id="daysBig">0</span>
+        <small data-i18n="bigDaysLabel"></small>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="facts rv" style="--d:2.2">
+        <span class="fact" data-i18n="factDay"></span>
+        <span class="fact" data-i18n="factSign"></span>
+        <span class="fact" data-i18n="factQueen"></span>
+      </div>
+      <p class="heart-line rv" style="--d:2.6" data-i18n="heartLine"></p>
+      <p class="note rv" style="--d:2.8" data-i18n="statsNote"></p>
+      <div class="rv" style="--d:3"><button class="btn primary" data-next data-i18n="next"></button></div>
+    </div>
+  </section>
+
+  <!-- ===================== 3. YO'L (TIMELINE) ===================== -->
+  <section class="page" id="p-timeline">
+    <div class="content">
+      <h2 class="title script rv" style="--d:.1" data-i18n="timelineTitle"></h2>
+      <p class="sub rv" style="--d:.3" data-i18n="timelineSub"></p>
+      <div class="timeline" id="timeline"></div>
+      <div class="rv" style="--d:3.4"><button class="btn primary" data-next data-i18n="next"></button></div>
+    </div>
+  </section>
+
+  <!-- ===================== 4. TILAKLAR ===================== -->
+  <section class="page" id="p-wishes">
+    <div class="content wide">
+      <h2 class="title script rv" style="--d:.1" data-i18n="wishesTitle"></h2>
+      <p class="sub rv" style="--d:.3" data-i18n="wishesSub"></p>
+      <div class="cards" id="cards"></div>
+      <div class="rv" style="--d:1.4"><button class="btn primary" data-next data-i18n="next"></button></div>
+    </div>
+  </section>
+
+  <!-- ===================== 5. TORT ===================== -->
+  <section class="page" id="p-cake">
+    <div class="content">
+      <h2 class="title script rv" style="--d:.1" data-i18n="cakeTitle"></h2>
+      <p class="sub rv" style="--d:.3" data-i18n="cakeSub"></p>
+      <div class="cake-stage rv" style="--d:.5">
+        <div class="cake" id="cake">
+          <div class="candles" id="candles"></div>
+          <div class="tier t3"><span class="drip"></span></div>
+          <div class="tier t2"><span class="drip"></span><span class="pearls"></span></div>
+          <div class="tier t1"><span class="drip"></span><span class="name-on-cake script" data-i18n="name"></span></div>
+          <div class="plate"></div>
+        </div>
+      </div>
+      <div class="mic-meter hidden" id="micMeter"><i id="micLevel"></i></div>
+      <p class="status rv" style="--d:.8" id="cakeStatus"></p>
+      <div class="cake-actions rv" style="--d:.9">
+        <button class="btn primary" id="micBtn" data-i18n="micBtn"></button>
+        <button class="btn ghost" id="blowAllBtn" data-i18n="blowAll"></button>
+        <button class="btn ghost hidden" id="relightBtn" data-i18n="relight"></button>
+        <button class="btn primary hidden" id="cakeNext" data-next data-i18n="next"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 6. MAQTOVLAR ===================== -->
+  <section class="page" id="p-compl">
+    <div class="content">
+      <h2 class="title script rv" style="--d:.1" data-i18n="complTitle"></h2>
+      <p class="sub rv" style="--d:.3" data-i18n="complSub"></p>
+      <div class="compl" id="compl"></div>
+      <div class="secret-wrap" id="secretWrap">
+        <button class="btn primary glow" id="secretBtn" data-i18n="secretBtn"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 7. SIR (YAKUNIY) ===================== -->
+  <section class="page page-love" id="p-secret">
+    <canvas class="love-canvas" id="heartCanvas"></canvas>
+    <!-- 27-dekabr 22:00 gacha ko'rinadigan qulf -->
+    <div class="content sirr-lock">
+      <div class="padlock" id="sirrPadlock"><div class="shackle"></div><div class="lbody"><i class="keyhole"></i></div></div>
+      <p class="ls-date">27 · 12 · 22:00</p>
+      <h2 class="title script rv" style="--d:.2" id="slTitle" data-i18n="sirrLockTitle"></h2>
+      <p class="ls-text rv" style="--d:.4" data-i18n="sirrLockText"></p>
+      <p class="cd-title rv" style="--d:.6" data-i18n="lockCd"></p>
+      <div class="cd-boxes rv" style="--d:.7">
+        <div class="cd-box"><b id="slD">0</b><span data-u="d"></span></div>
+        <i class="cd-sep">:</i>
+        <div class="cd-box"><b id="slH">00</b><span data-u="h"></span></div>
+        <i class="cd-sep">:</i>
+        <div class="cd-box"><b id="slM">00</b><span data-u="m"></span></div>
+        <i class="cd-sep">:</i>
+        <div class="cd-box"><b id="slS">00</b><span data-u="s"></span></div>
+      </div>
+      <p class="hint ls-hint rv" style="--d:.9" data-i18n="sirrLockHint"></p>
+    </div>
+    <div class="content sirr-open">
+      <div class="love-card" id="loveCard">
+        <span class="lc-corner tl">❦</span><span class="lc-corner br">❦</span>
+
+        <div class="lc-closed" id="lcClosed">
+          <p class="lc-for script" data-i18n="loveFor"></p>
+          <button class="big-heart" id="bigHeart" aria-label="❤"></button>
+          <p class="lc-hint" data-i18n="loveHint"></p>
+        </div>
+
+        <div class="lc-open" id="lcOpen">
+          <p class="lc-pre" data-i18n="lovePre"></p>
+          <div class="lc-lines" id="loveLines"></div>
+          <div class="lc-divider" id="loveDivider"><i></i>❦<i></i></div>
+          <h1 class="lc-love script" id="loveText"></h1>
+          <div class="lc-hearts" id="loveHearts"><i>❤</i><i>❤</i><i>❤</i></div>
+          <p class="lc-sign script" id="loveSign"></p>
+        </div>
+      </div>
+      <button class="btn primary glow lc-next" id="toAskBtn" data-next data-i18n="nextAsk"></button>
+    </div>
+  </section>
+
+  <!-- ===================== 9. SAVOL ===================== -->
+  <section class="page page-ask" id="p-ask">
+    <canvas class="love-canvas" id="askCanvas"></canvas>
+    <div class="rays"></div>
+    <div class="content">
+      <div class="ask-card" id="askCard">
+        <div class="ring-wrap">
+          <div class="ring-halo"></div>
+          <div class="ring">
+            <div class="band"></div>
+            <div class="gem"></div>
+            <b class="spark s1">✦</b><b class="spark s2">✦</b><b class="spark s3">✧</b>
+          </div>
+        </div>
+
+        <p class="ask-pre script" data-i18n="askPre"></p>
+        <h2 class="ask-q" id="askQ"></h2>
+
+        <div class="ask-btns" id="askBtns">
+          <button class="btn yes" id="yesBtn" data-i18n="yes"></button>
+          <button class="btn no" id="noBtn"></button>
+        </div>
+        <p class="ask-tease" id="askTease"></p>
+
+        <div class="ask-yes" id="askYes">
+          <h3 class="script" data-i18n="yesTitle"></h3>
+          <p data-i18n="yesText"></p>
+        </div>
+
+        <div class="ask-note">
+          <div class="note-orn">❤</div>
+          <h4 class="script" data-i18n="noteTitle"></h4>
+          <p data-i18n="noteText"></p>
+          <p class="ask-sign script" id="askSign"></p>
+        </div>
+      </div>
+      <button class="btn primary lc-replay" id="afterYesBtn" data-next data-i18n="next"></button>
+    </div>
+  </section>
+
+  <!-- ===================== 10. IKKIMIZNING SIRIMIZ ===================== -->
+  <section class="page page-sirr" id="p-sirr">
+    <div class="content">
+      <div class="mini-lock rv" style="--d:.1">
+        <div class="padlock"><div class="shackle"></div><div class="lbody"><i class="keyhole"></i></div></div>
+      </div>
+      <h2 class="title script rv" style="--d:.3" data-i18n="sirrTitle"></h2>
+      <p class="sub rv" style="--d:.5" data-i18n="sirrSub"></p>
+      <div class="sirr-card rv" style="--d:.7" id="sirrCard">
+        <div class="sirr-body" id="sirrBody"></div>
+        <div class="promise">
+          <div class="seal-spot"><div class="wax"><span class="script">R ❤ A</span></div></div>
+          <h4 class="script" data-i18n="promiseTitle"></h4>
+          <p class="promise-text" data-i18n="promiseText"></p>
+          <button class="btn primary glow" id="promiseBtn" data-i18n="promiseBtn"></button>
+          <p class="sealed-msg" data-i18n="sealedMsg"></p>
+        </div>
+      </div>
+      <div class="rv" style="--d:1.2"><button class="btn ghost" id="replayBtn" data-i18n="replay"></button></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== QULF (25-dekabr 00:00 gacha) ===================== -->
+<div class="lockscreen hidden" id="lockScreen">
+  <div class="ls-inner">
+    <div class="padlock" id="padlock"><div class="shackle"></div><div class="lbody"><i class="keyhole"></i></div></div>
+    <p class="ls-date">25 · 12 · 00:00</p>
+    <h2 class="title script" id="lsTitle" data-i18n="lockTitle"></h2>
+    <p class="ls-text" data-i18n="lockText"></p>
+    <p class="cd-title" data-i18n="lockCd"></p>
+    <div class="cd-boxes">
+      <div class="cd-box"><b id="lsD">0</b><span data-u="d"></span></div>
+      <i class="cd-sep">:</i>
+      <div class="cd-box"><b id="lsH">00</b><span data-u="h"></span></div>
+      <i class="cd-sep">:</i>
+      <div class="cd-box"><b id="lsM">00</b><span data-u="m"></span></div>
+      <i class="cd-sep">:</i>
+      <div class="cd-box"><b id="lsS">00</b><span data-u="s"></span></div>
+    </div>
+    <p class="hint ls-hint" data-i18n="lockHint"></p>
+  </div>
+</div>
+
+<nav class="pager hidden" id="pager">
+  <button class="nav-btn" id="prevBtn" aria-label="Back">‹</button>
+  <div class="dots" id="dots"></div>
+  <button class="nav-btn" id="nextBtn" aria-label="Next">›</button>
+</nav>
+
+<canvas id="fx"></canvas>
+
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
